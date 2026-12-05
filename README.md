@@ -87,6 +87,42 @@ The app is built around the school's core records. Names below follow the module
 
 ---
 
+## Limitations
+
+Stated plainly, because a course project should be judged on what it actually does.
+
+- **This repository is documentation only at present.** It holds the README and a
+  `.gitignore`; the application code lives outside it.
+- **No authentication or roles.** Anyone who can reach the dev server can read and
+  modify every record. It is a single-user local tool, not a multi-user system.
+- **Student records are the only full CRUD path.** Create, search, edit and delete
+  are implemented for students. Teachers, Classes, Subjects, Attendance and Fees
+  are navigation and summary views, so treat them as scaffolding rather than
+  finished modules.
+- **No validation before a write.** The add and edit forms send what is typed
+  straight to the API, so an empty name or an impossible date reaches the database.
+- **No pagination.** The students list loads every row in one request. That is fine
+  for a class of forty and not fine for a school of four thousand.
+- **Local development only.** Everything assumes `localhost` and the Vite dev
+  server. There is no production build, no HTTPS, no reverse proxy and no
+  deployment configuration.
+- **One database account.** The app connects with whatever MySQL credentials sit in
+  `.env`. There is no separate read-only account, no key rotation and no audit
+  trail of who changed which record.
+- **No test suite.** Correctness was checked by using the app, not by automated
+  tests.
+- **Screenshots are missing.** The three images referenced under `assets/` are not
+  in the repository, so they render as broken images on this page.
+- **No license.** Rights are not granted by default, which matters if anyone wants
+  to reuse the code.
+
+What this does not mean is that the project is broken. Within its scope, a single
+operator on one machine managing a class list, it does the job. The gaps above are
+the distance between a course submission and something a school could actually
+run.
+
+---
+
 ## Roadmap
 
 - Authentication and roles, so staff and admin see different modules.
